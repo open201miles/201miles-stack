@@ -4,9 +4,9 @@
 
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
-[![ellmos-stack tests](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml)
+[![ellmos-stack tests](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
 [![Tests passed](https://img.shields.io/badge/tests-68%20passed-brightgreen.svg)](tests)
-[![Latest release](https://img.shields.io/github/v/release/ellmos-ai/ellmos-stack?label=release)](https://github.com/ellmos-ai/ellmos-stack/releases)
+[![Latest release](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![ellmos ecosystem](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks umbrella](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
 [![Architecture: Docker Compose](https://img.shields.io/badge/architecture-Docker%20Compose-2496ED.svg?logo=docker&logoColor=white)](#architecture)
@@ -67,9 +67,9 @@ flowchart TD
 |---------|-------|--------|
 | **[Ollama](https://ollama.com)** | استدلال محلي لنموذج LLM (qwen3:4b افتراضيًا) | Docker |
 | **[n8n](https://n8n.io)** | أتمتة سير العمل وخطافات الويب والجدولة | Docker |
-| **[USMC](https://github.com/ellmos-ai/usmc)** | حقائق منتقاة وذاكرة عمل ودروس (`memory.curated`) | التزام Git مثبت |
-| **[GARDENER](https://github.com/ellmos-ai/gardener)** | ذاكرة عضوية محلية وركيزة معرفية (`memory.organic`) | التزام Git مثبت |
-| **[task-master](https://github.com/ellmos-ai/task-master)** | حالة مخصصة للمهام (`tasks.default`) | التزام Git مثبت |
+| **[USMC](https://github.com/open201miles/usmc)** | حقائق منتقاة وذاكرة عمل ودروس (`memory.curated`) | التزام Git مثبت |
+| **[GARDENER](https://github.com/open201miles/gardener)** | ذاكرة عضوية محلية وركيزة معرفية (`memory.organic`) | التزام Git مثبت |
+| **[task-master](https://github.com/open201miles/task-master)** | حالة مخصصة للمهام (`tasks.default`) | التزام Git مثبت |
 | **[KnowledgeDigest](https://github.com/file-bricks/knowledgedigest)** | إدخال المستندات وتقسيمها إلى مقاطع والبحث وواجهة الويب | التزام Git مثبت |
 | **مسار البحث** | البحث عبر واجهات PubMed/arXiv البرمجية ← التحليل ← التخزين | مضمن |
 | **بوابة Telegram** *(اختيارية)* | روبوت Telegram يجيب باستخدام نموذج LLM المحلي، مع تصفية المالك | مضمنة |
@@ -118,7 +118,7 @@ PYTHONIOENCODING=utf-8 python tools/check_release_gate.py
 
 ```bash
 # Clone
-git clone https://github.com/ellmos-ai/ellmos-stack.git
+git clone https://github.com/open201miles/201miles-stack.git
 cd ellmos-stack
 
 # Install (as root)
@@ -429,13 +429,13 @@ systemctl reload nginx
 - `Docker Compose AI knowledge base with document search`
 - `self-hosted AI starter stack for research workflows`
 
-لا يرتبط المشروع بـ Eclipse LMOS أو Llama Stack أو LLemonStack أو حزم n8n العامة للبدء بالذكاء الاصطناعي أو عمليات نشر Open WebUI فقط أو مكدسات LLMOps العامة أو منصات وكلاء الذكاء الاصطناعي المستضافة سحابيًا. استخدم المسار الأساسي للمستودع `ellmos-ai/ellmos-stack` عند إزالة الالتباس في نتائج البحث.
+لا يرتبط المشروع بـ Eclipse LMOS أو Llama Stack أو LLemonStack أو حزم n8n العامة للبدء بالذكاء الاصطناعي أو عمليات نشر Open WebUI فقط أو مكدسات LLMOps العامة أو منصات وكلاء الذكاء الاصطناعي المستضافة سحابيًا. استخدم المسار الأساسي للمستودع `open201miles/201miles-stack` عند إزالة الالتباس في نتائج البحث.
 
 <a id="stack-family"></a>
 ## عائلة المكدسات
 
 > **الفهرس المعتمد:** توجد القائمة الكاملة والمحدّثة لجميع مكدسات ellmos في
-> **[ellmos-ai/stacks](https://github.com/ellmos-ai/stacks)** — مستودع نظرة عامة على المكدسات
+> **[open201miles/stacks](https://github.com/open201miles/stacks)** — مستودع نظرة عامة على المكدسات
 > (الفهرس ومخطط البيان المشترك ووثائق «ما هو المكدس؟»). والجدول أدناه مقتطف للتيسير؛
 > وعند الشك تكون الأولوية للفهرس.
 
@@ -444,7 +444,7 @@ ellmos-stack هو **مكدس البداية المتكامل** — التنفي�
 | المكدس | التركيز | المكوّنات |
 |--------|---------|-----------|
 | **ellmos-stack** (هذا المستودع) | قاعدة معرفة وبحث متكاملة | Ollama + n8n + USMC + GARDENER + task-master + KnowledgeDigest + مسار البحث |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | عمليات متعددة الوكلاء (الأقفال والتذاكر وصورة القرار والذاكرة) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | عمليات متعددة الوكلاء (الأقفال والتذاكر وصورة القرار والذاكرة) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
 | ellmos-research-stack (مخطط له) | البحث الأكاديمي والأدبيات العلمية | + مسارات PubMed/arXiv وأدوات المراجع وشبكات الاستشهادات |
 | ellmos-dev-stack (مخطط له) | تطوير البرمجيات وDevOps | + تحليل الشيفرة وتكامل CI/CD ومراقبة المستودعات |
 | ellmos-media-stack (مخطط له) | إنشاء المحتوى والوسائط | + مسارات النسخ والتلخيص ومعالجة الوسائط |
@@ -455,10 +455,10 @@ ellmos-stack هو **مكدس البداية المتكامل** — التنفي�
 
 | المكوّن | الوصف |
 |---------|-------|
-| [ellmos-ai/usmc](https://github.com/ellmos-ai/usmc) | ذاكرة منتقاة للوكلاء |
-| [ellmos-ai/gardener](https://github.com/ellmos-ai/gardener) | ذاكرة عضوية محلية وركيزة معرفية |
-| [ellmos-ai/task-master](https://github.com/ellmos-ai/task-master) | حالة مخصصة للمهام |
-| [ellmos-ai/n8n-workflow-manager](https://github.com/ellmos-ai/n8n-workflow-manager) | يراجع مسارات العمل العاملة في n8n بهذا المكدس ويدير إصداراتها: عارض للرسم البياني وسجل للقرارات والتراجع عن التغييرات |
+| [open201miles/usmc](https://github.com/open201miles/usmc) | ذاكرة منتقاة للوكلاء |
+| [open201miles/gardener](https://github.com/open201miles/gardener) | ذاكرة عضوية محلية وركيزة معرفية |
+| [open201miles/task-master](https://github.com/open201miles/task-master) | حالة مخصصة للمهام |
+| [open201miles/n8n-workflow-manager](https://github.com/open201miles/n8n-workflow-manager) | يراجع مسارات العمل العاملة في n8n بهذا المكدس ويدير إصداراتها: عارض للرسم البياني وسجل للقرارات والتراجع عن التغييرات |
 | [file-bricks/knowledgedigest](https://github.com/file-bricks/knowledgedigest) | قاعدة معرفة للمستندات مع واجهة ويب |
 | [file-bricks/NoteSpaceLLM](https://github.com/file-bricks/NoteSpaceLLM) | تحليل المستندات على سطح المكتب ومحادثة RAG (يتصل بـ Ollama في المكدس) |
 | [PubMed E-utilities](https://www.ncbi.nlm.nih.gov/home/develop/api/) و[واجهة arXiv البرمجية](https://info.arxiv.org/help/api/index.html) | بحث مباشر في بيانات وصفية للأوراق الأكاديمية، يستخدمه مسار البحث المضمّن |

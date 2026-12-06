@@ -29,7 +29,7 @@ OLLAMA_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:4b")
 PROMPT_FILE = REPO_ROOT / "config" / "system_prompt.txt"
 DATA_DIR = REPO_ROOT / "data" / "knowledgedigest"
-USER_AGENT = "ellmos-stack/1.0 (+https://github.com/ellmos-ai/ellmos-stack)"
+USER_AGENT = "ellmos-stack/1.0 (+https://github.com/open201miles/201miles-stack)"
 PUBMED_EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 ARXIV_API = "https://export.arxiv.org/api/query"
 

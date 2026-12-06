@@ -68,9 +68,9 @@ jobs:
           [ -n "$TASK_MASTER_COMMIT" ]
           [ -n "$KNOWLEDGEDIGEST_COMMIT" ]
           python -m pip install \
-            "git+https://github.com/ellmos-ai/usmc.git@$USMC_COMMIT" \
-            "git+https://github.com/ellmos-ai/gardener.git@$GARDENER_COMMIT" \
-            "git+https://github.com/ellmos-ai/task-master.git@$TASK_MASTER_COMMIT" \
+            "git+https://github.com/open201miles/usmc.git@$USMC_COMMIT" \
+            "git+https://github.com/open201miles/gardener.git@$GARDENER_COMMIT" \
+            "git+https://github.com/open201miles/task-master.git@$TASK_MASTER_COMMIT" \
             "git+https://github.com/file-bricks/knowledgedigest.git@$KNOWLEDGEDIGEST_COMMIT"
 
       - name: Smoke pinned Python component contracts

@@ -4,9 +4,9 @@
 
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
-[![ellmos-stack 测试](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml)
+[![ellmos-stack 测试](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
 [![测试通过](https://img.shields.io/badge/tests-68%20passed-brightgreen.svg)](tests)
-[![最新发布](https://img.shields.io/github/v/release/ellmos-ai/ellmos-stack?label=release)](https://github.com/ellmos-ai/ellmos-stack/releases)
+[![最新发布](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![ellmos 生态](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks 总项目](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
 [![架构：Docker Compose](https://img.shields.io/badge/architecture-Docker%20Compose-2496ED.svg?logo=docker&logoColor=white)](#jiagou)
@@ -66,9 +66,9 @@ flowchart TD
 |-----------|------|------|
 | **[Ollama](https://ollama.com)** | 本地 LLM 推理（默认 qwen3:4b） | Docker |
 | **[n8n](https://n8n.io)** | 工作流自动化、webhook、计划调度 | Docker |
-| **[USMC](https://github.com/ellmos-ai/usmc)** | 精选事实、工作记忆和经验（`memory.curated`） | 固定的 Git 提交 |
-| **[GARDENER](https://github.com/ellmos-ai/gardener)** | 有机本地记忆与知识底层（`memory.organic`） | 固定的 Git 提交 |
-| **[task-master](https://github.com/ellmos-ai/task-master)** | 专用任务状态（`tasks.default`） | 固定的 Git 提交 |
+| **[USMC](https://github.com/open201miles/usmc)** | 精选事实、工作记忆和经验（`memory.curated`） | 固定的 Git 提交 |
+| **[GARDENER](https://github.com/open201miles/gardener)** | 有机本地记忆与知识底层（`memory.organic`） | 固定的 Git 提交 |
+| **[task-master](https://github.com/open201miles/task-master)** | 专用任务状态（`tasks.default`） | 固定的 Git 提交 |
 | **[KnowledgeDigest](https://github.com/file-bricks/knowledgedigest)** | 文档摄取、分块、搜索、Web UI | 固定的 Git 提交 |
 | **Research Pipeline** | PubMed/arXiv API 搜索 → 分析 → 存储 | 内置 |
 | **Telegram Gateway**（*可选*） | 通过本地 LLM 应答、按所有者筛选的 Telegram 机器人 | 内置 |
@@ -115,7 +115,7 @@ PYTHONIOENCODING=utf-8 python tools/check_release_gate.py
 
 ```bash
 # Clone
-git clone https://github.com/ellmos-ai/ellmos-stack.git
+git clone https://github.com/open201miles/201miles-stack.git
 cd ellmos-stack
 
 # Install (as root)
@@ -413,13 +413,13 @@ systemctl reload nginx
 - `Docker Compose AI knowledge base with document search`
 - `self-hosted AI starter stack for research workflows`
 
-该项目与 Eclipse LMOS、Llama Stack、LLemonStack、通用 n8n AI 入门套件、仅使用 Open WebUI 的部署、通用 LLMOps 技术栈或云托管 AI Agent 平台无关。消歧搜索结果时，请使用规范仓库路径 `ellmos-ai/ellmos-stack`。
+该项目与 Eclipse LMOS、Llama Stack、LLemonStack、通用 n8n AI 入门套件、仅使用 Open WebUI 的部署、通用 LLMOps 技术栈或云托管 AI Agent 平台无关。消歧搜索结果时，请使用规范仓库路径 `open201miles/201miles-stack`。
 
 <a id="stack-xilie"></a>
 ## Stack 系列
 
 > **规范目录：** 所有 ellmos 技术栈的完整最新列表位于
-> **[ellmos-ai/stacks](https://github.com/ellmos-ai/stacks)**——即 stacks 概览仓库
+> **[open201miles/stacks](https://github.com/open201miles/stacks)**——即 stacks 概览仓库
 > （目录、共享清单架构、“什么是技术栈”的文档）。下表是为方便而摘录的内容；
 > 如有疑问，以该目录为准。
 
@@ -428,7 +428,7 @@ ellmos-stack 是**一体化入门技术栈**——包含全部组件的参考实
 | 技术栈 | 重点 | 组件 |
 |-------|------|------------|
 | **ellmos-stack**（本仓库） | 一体化知识与研究 | Ollama + n8n + USMC + GARDENER + task-master + KnowledgeDigest + Research Pipeline |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | 多 Agent 运维（锁、工单、决策头像、记忆） | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | 多 Agent 运维（锁、工单、决策头像、记忆） | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
 | ellmos-research-stack（计划中） | 学术研究与文献 | + PubMed/arXiv 流程、书目工具、引文网络 |
 | ellmos-dev-stack（计划中） | 软件开发与 DevOps | + 代码分析、CI/CD 集成、仓库监控 |
 | ellmos-media-stack（计划中） | 内容创作与媒体 | + 转录、摘要流程、媒体处理 |
@@ -439,10 +439,10 @@ ellmos-stack 是**一体化入门技术栈**——包含全部组件的参考实
 
 | 组件 | 说明 |
 |-----------|-------------|
-| [ellmos-ai/usmc](https://github.com/ellmos-ai/usmc) | 精选 Agent 记忆 |
-| [ellmos-ai/gardener](https://github.com/ellmos-ai/gardener) | 有机本地记忆与知识底层 |
-| [ellmos-ai/task-master](https://github.com/ellmos-ai/task-master) | 专用任务状态 |
-| [ellmos-ai/n8n-workflow-manager](https://github.com/ellmos-ai/n8n-workflow-manager) | 审查并对该技术栈 n8n 中运行的工作流进行版本控制：图形查看器、决策日志、回滚 |
+| [open201miles/usmc](https://github.com/open201miles/usmc) | 精选 Agent 记忆 |
+| [open201miles/gardener](https://github.com/open201miles/gardener) | 有机本地记忆与知识底层 |
+| [open201miles/task-master](https://github.com/open201miles/task-master) | 专用任务状态 |
+| [open201miles/n8n-workflow-manager](https://github.com/open201miles/n8n-workflow-manager) | 审查并对该技术栈 n8n 中运行的工作流进行版本控制：图形查看器、决策日志、回滚 |
 | [file-bricks/knowledgedigest](https://github.com/file-bricks/knowledgedigest) | 带 Web UI 的文档知识库 |
 | [file-bricks/NoteSpaceLLM](https://github.com/file-bricks/NoteSpaceLLM) | 桌面文档分析与 RAG 聊天（连接该技术栈的 Ollama） |
 | [PubMed E-utilities](https://www.ncbi.nlm.nih.gov/home/develop/api/) 和 [arXiv API](https://info.arxiv.org/help/api/index.html) | 内置研究流程使用的实时学术论文元数据搜索 |

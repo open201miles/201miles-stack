@@ -4,9 +4,9 @@
 
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
-[![ellmos-stack tests](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml)
+[![ellmos-stack tests](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
 [![Tests passed](https://img.shields.io/badge/tests-68%20passed-brightgreen.svg)](tests)
-[![Latest release](https://img.shields.io/github/v/release/ellmos-ai/ellmos-stack?label=release)](https://github.com/ellmos-ai/ellmos-stack/releases)
+[![Latest release](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![ellmos ecosystem](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks umbrella](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
 [![Architecture: Docker Compose](https://img.shields.io/badge/architecture-Docker%20Compose-2496ED.svg?logo=docker&logoColor=white)](#architecture)
@@ -66,9 +66,9 @@ flowchart TD
 |-----------|------|--------|
 | **[Ollama](https://ollama.com)** | स्थानीय LLM inference (डिफ़ॉल्ट qwen3:4b) | Docker |
 | **[n8n](https://n8n.io)** | Workflow automation, webhooks और scheduling | Docker |
-| **[USMC](https://github.com/ellmos-ai/usmc)** | चुने हुए तथ्य, कार्यशील स्मृति और सीख (`memory.curated`) | निश्चित Git commit |
-| **[GARDENER](https://github.com/ellmos-ai/gardener)** | स्थानीय, स्वाभाविक स्मृति और ज्ञान-आधार (`memory.organic`) | निश्चित Git commit |
-| **[task-master](https://github.com/ellmos-ai/task-master)** | समर्पित task state (`tasks.default`) | निश्चित Git commit |
+| **[USMC](https://github.com/open201miles/usmc)** | चुने हुए तथ्य, कार्यशील स्मृति और सीख (`memory.curated`) | निश्चित Git commit |
+| **[GARDENER](https://github.com/open201miles/gardener)** | स्थानीय, स्वाभाविक स्मृति और ज्ञान-आधार (`memory.organic`) | निश्चित Git commit |
+| **[task-master](https://github.com/open201miles/task-master)** | समर्पित task state (`tasks.default`) | निश्चित Git commit |
 | **[KnowledgeDigest](https://github.com/file-bricks/knowledgedigest)** | दस्तावेज़ ग्रहण, chunking, search और web UI | निश्चित Git commit |
 | **शोध pipeline** | PubMed/arXiv API search → analysis → storage | शामिल |
 | **Telegram Gateway** *(वैकल्पिक)* | स्थानीय LLM से उत्तर देने वाला, मालिक-फ़िल्टर किया गया Telegram bot | शामिल |
@@ -115,7 +115,7 @@ PYTHONIOENCODING=utf-8 python tools/check_release_gate.py
 
 ```bash
 # Clone
-git clone https://github.com/ellmos-ai/ellmos-stack.git
+git clone https://github.com/open201miles/201miles-stack.git
 cd ellmos-stack
 
 # Install (as root)
@@ -414,13 +414,13 @@ systemctl reload nginx
 - `Docker Compose AI knowledge base with document search`
 - `self-hosted AI starter stack for research workflows`
 
-यह परियोजना Eclipse LMOS, Llama Stack, LLemonStack, सामान्य n8n AI starter kits, केवल Open WebUI वाले deployments, सामान्य LLMOps stacks या cloud-hosted AI agent platforms से संबंधित नहीं है। खोज-परिणामों में सही पहचान के लिए canonical repo path `ellmos-ai/ellmos-stack` उपयोग करें।
+यह परियोजना Eclipse LMOS, Llama Stack, LLemonStack, सामान्य n8n AI starter kits, केवल Open WebUI वाले deployments, सामान्य LLMOps stacks या cloud-hosted AI agent platforms से संबंधित नहीं है। खोज-परिणामों में सही पहचान के लिए canonical repo path `open201miles/201miles-stack` उपयोग करें।
 
 <a id="stack-family"></a>
 ## स्टैक परिवार
 
 > **Canonical catalog:** सभी ellmos stacks की पूरी और नवीनतम सूची
-> **[ellmos-ai/stacks](https://github.com/ellmos-ai/stacks)** — stacks overview repo में रहती है
+> **[open201miles/stacks](https://github.com/open201miles/stacks)** — stacks overview repo में रहती है
 > (catalog, साझा manifest schema और “stack क्या है” दस्तावेज़)। नीचे दी गई तालिका
 > सुविधा के लिए संक्षिप्त अंश है; संदेह होने पर catalog को मानें।
 
@@ -429,7 +429,7 @@ ellmos-stack **सब-कुछ-एक-साथ वाला starter stack** �
 | Stack | केंद्र | घटक |
 |-------|-------|------------|
 | **ellmos-stack** (यह repo) | ज्ञान और शोध के लिए सब-कुछ-एक-साथ | Ollama + n8n + USMC + GARDENER + task-master + KnowledgeDigest + Research Pipeline |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | Multi-agent operations (locks, tickets, decision avatar, memory) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | Multi-agent operations (locks, tickets, decision avatar, memory) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
 | ellmos-research-stack (planned) | शैक्षणिक शोध और साहित्य | + PubMed/arXiv pipelines, bibliography tools, citation networks |
 | ellmos-dev-stack (planned) | सॉफ़्टवेयर विकास और DevOps | + Code analysis, CI/CD integration, repo monitoring |
 | ellmos-media-stack (planned) | सामग्री निर्माण और मीडिया | + Transcription, summarization pipelines, media processing |
@@ -440,10 +440,10 @@ ellmos-stack **सब-कुछ-एक-साथ वाला starter stack** �
 
 | घटक | विवरण |
 |-----------|-------------|
-| [ellmos-ai/usmc](https://github.com/ellmos-ai/usmc) | चुनी हुई agent memory |
-| [ellmos-ai/gardener](https://github.com/ellmos-ai/gardener) | स्वाभाविक स्थानीय स्मृति और ज्ञान-आधार |
-| [ellmos-ai/task-master](https://github.com/ellmos-ai/task-master) | समर्पित task state |
-| [ellmos-ai/n8n-workflow-manager](https://github.com/ellmos-ai/n8n-workflow-manager) | इस स्टैक के n8n में चल रहे workflows की समीक्षा और version control करता है: graph viewer, decision log, rollback |
+| [open201miles/usmc](https://github.com/open201miles/usmc) | चुनी हुई agent memory |
+| [open201miles/gardener](https://github.com/open201miles/gardener) | स्वाभाविक स्थानीय स्मृति और ज्ञान-आधार |
+| [open201miles/task-master](https://github.com/open201miles/task-master) | समर्पित task state |
+| [open201miles/n8n-workflow-manager](https://github.com/open201miles/n8n-workflow-manager) | इस स्टैक के n8n में चल रहे workflows की समीक्षा और version control करता है: graph viewer, decision log, rollback |
 | [file-bricks/knowledgedigest](https://github.com/file-bricks/knowledgedigest) | web UI वाला दस्तावेज़ ज्ञान-आधार |
 | [file-bricks/NoteSpaceLLM](https://github.com/file-bricks/NoteSpaceLLM) | Desktop दस्तावेज़ विश्लेषण और RAG chat (स्टैक के Ollama से जुड़ता है) |
 | [PubMed E-utilities](https://www.ncbi.nlm.nih.gov/home/develop/api/) और [arXiv API](https://info.arxiv.org/help/api/index.html) | शामिल research pipeline में उपयोग होने वाली शोध-पत्र metadata की live खोज |
