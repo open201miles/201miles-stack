@@ -5,7 +5,8 @@
 **Please do not report security vulnerabilities in public GitHub issues.**
 **Bitte melde Sicherheitslücken niemals in öffentlichen GitHub-Issues.**
 
-Use GitHub's private vulnerability reporting via the repository's **Security** tab (<https://github.com/ellmos-ai/ellmos-stack/security/advisories/new>).
+1. If GitHub's private vulnerability reporting is active on the repository's **Security** tab, submit the report via <https://github.com/open201miles/201miles-stack/security/advisories/new>.
+2. If private vulnerability reporting is unavailable, email `lukas@um-bruch.org` directly or open a metadata-only [security contact request](https://github.com/open201miles/201miles-stack/issues/new?title=Security%20contact%20request) asking only for a confidential channel (keep vulnerability details, logs, and credentials out of public issues).
 
 ### What to Include / Was in die Meldung gehört
 

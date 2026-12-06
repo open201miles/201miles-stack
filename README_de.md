@@ -4,9 +4,9 @@
 
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
-[![ellmos-stack tests](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml)
+[![ellmos-stack tests](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
 [![Tests bestanden](https://img.shields.io/badge/Tests-72%20bestanden-brightgreen.svg)](tests)
-[![Neuestes Release](https://img.shields.io/github/v/release/ellmos-ai/ellmos-stack?label=release)](https://github.com/ellmos-ai/ellmos-stack/releases)
+[![Neuestes Release](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![ellmos ecosystem](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks umbrella](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
 [![Architektur: Docker Compose](https://img.shields.io/badge/architecture-Docker%20Compose-2496ED.svg?logo=docker&logoColor=white)](#architektur)
@@ -66,9 +66,9 @@ flowchart TD
 |------------|-------|--------|
 | **[Ollama](https://ollama.com)** | Lokale LLM-Inferenz (qwen3:4b Standard) | Docker |
 | **[n8n](https://n8n.io)** | Workflow-Automatisierung, Webhooks, Scheduling | Docker |
-| **[USMC](https://github.com/ellmos-ai/usmc)** | Kuratierte Fakten, Working Memory und Lessons (`memory.curated`) | gepinnter Git-Commit |
-| **[GARDENER](https://github.com/ellmos-ai/gardener)** | Organisches lokales Memory und Wissenssubstrat (`memory.organic`) | gepinnter Git-Commit |
-| **[task-master](https://github.com/ellmos-ai/task-master)** | Getrennter Task-Zustand (`tasks.default`) | gepinnter Git-Commit |
+| **[USMC](https://github.com/open201miles/usmc)** | Kuratierte Fakten, Working Memory und Lessons (`memory.curated`) | gepinnter Git-Commit |
+| **[GARDENER](https://github.com/open201miles/gardener)** | Organisches lokales Memory und Wissenssubstrat (`memory.organic`) | gepinnter Git-Commit |
+| **[task-master](https://github.com/open201miles/task-master)** | Getrennter Task-Zustand (`tasks.default`) | gepinnter Git-Commit |
 | **[KnowledgeDigest](https://github.com/file-bricks/knowledgedigest)** | Dokumenten-Ingestion, Chunking, Suche, Web-UI | gepinnter Git-Commit |
 | **Research Pipeline** | PubMed-/arXiv-API-Suche → Analyse → Speicherung | enthalten |
 | **Telegram Gateway** *(optional)* | Owner-gefilterter Telegram-Bot, antwortet über das lokale LLM | enthalten |
@@ -116,7 +116,7 @@ Der Standard-Workflow in GitHub Actions führt Paketierungsprüfungen, Ruff-Lint
 
 ```bash
 # Klonen
-git clone https://github.com/ellmos-ai/ellmos-stack.git
+git clone https://github.com/open201miles/201miles-stack.git
 cd ellmos-stack
 
 # Installieren (als root)
@@ -146,7 +146,7 @@ ssh -L 5678:127.0.0.1:5678 -L 8787:127.0.0.1:8787 root@dein-server
 ### Mit deinem LLM installieren
 
 ```text
-Installiere und verifiziere https://github.com/ellmos-ai/ellmos-stack (bevorzuge ein Release-Tag oder einen gepinnten Commit; führe niemals ungeprüfte curl|sh-Pipes aus):
+Installiere und verifiziere https://github.com/open201miles/201miles-stack (bevorzuge ein Release-Tag oder einen gepinnten Commit; führe niemals ungeprüfte curl|sh-Pipes aus):
 1. Lies zuerst llms.txt und SKILL.md im Repo-Root.
 2. Erstelle eine isolierte Umgebung (.venv) und installiere die Entwicklungs-/Testwerkzeuge mit `python -m pip install -e ".[dev]"`.
 3. Führe die Offline-Prüfbefehle aus llms.txt aus (`pytest`, `ruff check .`, `tools/check_release_gate.py`) und berichte die gemessenen Ergebnisse, bevor ein Produktiv-Deployment gestartet wird.
@@ -421,12 +421,12 @@ Mit **ellmos-stack** ist der selbst gehostete lokale KI-Forschungsstack von `ell
 - `Docker Compose AI knowledge base with document search`
 - `self-hosted AI starter stack for research workflows`
 
-Das Projekt ist nicht mit Eclipse LMOS, Llama Stack, LLemonStack, generischen n8n-AI-Starter-Kits, reinen Open-WebUI-Deployments, allgemeinen LLMOps-Stacks oder cloud-gehosteten AI-Agent-Plattformen verbunden. Für eindeutige Suchergebnisse sollte der kanonische Repo-Pfad `ellmos-ai/ellmos-stack` verwendet werden.
+Das Projekt ist nicht mit Eclipse LMOS, Llama Stack, LLemonStack, generischen n8n-AI-Starter-Kits, reinen Open-WebUI-Deployments, allgemeinen LLMOps-Stacks oder cloud-gehosteten AI-Agent-Plattformen verbunden. Für eindeutige Suchergebnisse sollte der kanonische Repo-Pfad `open201miles/201miles-stack` verwendet werden.
 
 ## Stack-Familie
 
 > **Kanonischer Katalog:** Die vollständige, aktuelle Übersicht aller ellmos-Stacks liegt unter
-> **[ellmos-ai/stacks](https://github.com/ellmos-ai/stacks)** — dem Stacks-Übersichts-Repository
+> **[open201miles/stacks](https://github.com/open201miles/stacks)** — dem Stacks-Übersichts-Repository
 > (Katalog, gemeinsames Manifest-Schema, Dokumentation). Die nachfolgende Tabelle ist ein
 > praktischer Auszug; im Zweifelsfall ist der Katalog maßgeblich.
 
@@ -435,7 +435,7 @@ ellmos-stack ist der **All-in-one Starter-Stack** — die Referenz-Implementieru
 | Stack | Fokus | Komponenten |
 |-------|-------|-------------|
 | **ellmos-stack** (dieses Repo) | All-in-one Wissen & Forschung | Ollama + n8n + USMC + GARDENER + task-master + KnowledgeDigest + Research Pipeline |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | Multi-Agent-Operations (Locks, Tickets, Decision-Avatar, Memory) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | Multi-Agent-Operations (Locks, Tickets, Decision-Avatar, Memory) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
 | ellmos-research-stack *(geplant)* | Akademische Forschung & Literatur | + PubMed/arXiv-Pipelines, Bibliografie-Tools, Zitationsnetzwerke |
 | ellmos-dev-stack *(geplant)* | Softwareentwicklung & DevOps | + Code-Analyse, CI/CD-Integration, Repo-Monitoring |
 | ellmos-media-stack *(geplant)* | Content-Erstellung & Medien | + Transkription, Zusammenfassungs-Pipelines, Medienverarbeitung |
@@ -446,10 +446,10 @@ Jeder Stack ist ein eigenständiges Repo mit eigenem `docker-compose.yml` und `i
 
 | Komponente | Beschreibung |
 |------------|--------------|
-| [ellmos-ai/usmc](https://github.com/ellmos-ai/usmc) | Kuratiertes Agenten-Memory |
-| [ellmos-ai/gardener](https://github.com/ellmos-ai/gardener) | Organisches lokales Memory und Wissenssubstrat |
-| [ellmos-ai/task-master](https://github.com/ellmos-ai/task-master) | Getrennter Task-Zustand |
-| [ellmos-ai/n8n-workflow-manager](https://github.com/ellmos-ai/n8n-workflow-manager) | Prüft und versioniert die Workflows im n8n dieses Stacks: Graph-Viewer, Entscheidungsprotokoll, Rollback |
+| [open201miles/usmc](https://github.com/open201miles/usmc) | Kuratiertes Agenten-Memory |
+| [open201miles/gardener](https://github.com/open201miles/gardener) | Organisches lokales Memory und Wissenssubstrat |
+| [open201miles/task-master](https://github.com/open201miles/task-master) | Getrennter Task-Zustand |
+| [open201miles/n8n-workflow-manager](https://github.com/open201miles/n8n-workflow-manager) | Prüft und versioniert die Workflows im n8n dieses Stacks: Graph-Viewer, Entscheidungsprotokoll, Rollback |
 | [file-bricks/knowledgedigest](https://github.com/file-bricks/knowledgedigest) | Dokumenten-Wissensdatenbank mit Web-UI |
 | [file-bricks/NoteSpaceLLM](https://github.com/file-bricks/NoteSpaceLLM) | Desktop-Dokumentenanalyse & RAG-Chat (verbindet sich mit dem Ollama des Stacks) |
 | [PubMed E-utilities](https://www.ncbi.nlm.nih.gov/home/develop/api/) und [arXiv-API](https://info.arxiv.org/help/api/index.html) | Live-Suche nach wissenschaftlichen Metadaten für die enthaltene Research Pipeline |

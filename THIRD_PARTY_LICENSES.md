@@ -1,7 +1,7 @@
 # Third-Party Licenses & Software Bill of Materials (SBOM)
 
 > **Level 1 SBOM and Governance Inventory for `ellmos-stack`**  
-> Canonical repository: [ellmos-ai/ellmos-stack](https://github.com/ellmos-ai/ellmos-stack)  
+> Canonical repository: [open201miles/201miles-stack](https://github.com/open201miles/201miles-stack)  
 > Umbrella ecosystem: [open-bricks](https://github.com/open-bricks)  
 > Audit Date: 2026-09-19  
 > Target Release: v0.1.1  
@@ -33,9 +33,9 @@
 
 | Component | Role | Schema Role | License | Repository |
 |-----------|------|-------------|---------|------------|
-| **USMC** | Curated agent memory | `memory.curated` | MIT License | [ellmos-ai/usmc](https://github.com/ellmos-ai/usmc) |
-| **GARDENER** | Organic memory substrate | `memory.organic` | MIT License | [ellmos-ai/gardener](https://github.com/ellmos-ai/gardener) |
-| **task-master** | Dedicated task state | `tasks.default` | MIT License | [ellmos-ai/task-master](https://github.com/ellmos-ai/task-master) |
+| **USMC** | Curated agent memory | `memory.curated` | MIT License | [open201miles/usmc](https://github.com/open201miles/usmc) |
+| **GARDENER** | Organic memory substrate | `memory.organic` | MIT License | [open201miles/gardener](https://github.com/open201miles/gardener) |
+| **task-master** | Dedicated task state | `tasks.default` | MIT License | [open201miles/task-master](https://github.com/open201miles/task-master) |
 | **KnowledgeDigest** | Document ingestion & search | `knowledge.search.default` | MIT License | [file-bricks/knowledgedigest](https://github.com/file-bricks/knowledgedigest) |
 
 ### 2.3 Python Runtime & Dependencies

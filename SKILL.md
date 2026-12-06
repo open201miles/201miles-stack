@@ -6,7 +6,7 @@ description: "Operate, verify, and automate workflows with ellmos-stack — a se
 
 # ellmos-stack Product Skill
 
-> Standalone product skill (P-022) for `ellmos-ai/ellmos-stack` (`v0.1.1`). Works independently of external skill registries.
+> Standalone product skill (P-022) for `open201miles/201miles-stack` (`v0.1.1`). Works independently of external skill registries.
 
 ## Supported Scope & Actual Status
 
@@ -38,6 +38,7 @@ description: "Operate, verify, and automate workflows with ellmos-stack — a se
 ### 1. Offline Preflight & Release Gate Verification
 
 ```bash
+python -m pip install "setuptools>=77.0.3" "packaging>=24.2" wheel
 python -m pip install --no-build-isolation --no-deps --dry-run .
 ruff check .
 python -m compileall -q services tests tools

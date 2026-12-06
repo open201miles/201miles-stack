@@ -20,7 +20,7 @@ We as contributors and maintainers pledge to make participation in **ellmos-stac
 
 ### Enforcement
 
-Project maintainers may remove or reject contributions and comments that violate this Code of Conduct. Violations can be reported via GitHub Issues or private GitHub Security Advisories at <https://github.com/ellmos-ai/ellmos-stack/security>.
+Project maintainers may remove or reject contributions and comments that violate this Code of Conduct. Violations can be reported confidentially to `lukas@um-bruch.org`. For behavior occurring on GitHub, you may also use [GitHub abuse and spam reporting](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) as a fallback.
 
 ---
 
@@ -44,4 +44,4 @@ Wir als Beitragende und Maintainer verpflichten uns, die Teilnahme an **ellmos-s
 
 ### Durchsetzung
 
-Maintainer können Beiträge und Kommentare entfernen oder ablehnen, die gegen diesen Verhaltenskodex verstoßen. Verstöße können über GitHub Issues oder über private GitHub Security Advisories unter <https://github.com/ellmos-ai/ellmos-stack/security> gemeldet werden.
+Maintainer können Beiträge und Kommentare entfernen oder ablehnen, die gegen diesen Verhaltenskodex verstoßen. Verstöße können vertraulich an `lukas@um-bruch.org` gemeldet werden. Für Vorfälle direkt auf GitHub steht als Fallback die [GitHub-Missbrauchs- und Spammeldung](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) zur Verfügung.

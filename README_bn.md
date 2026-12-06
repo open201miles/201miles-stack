@@ -4,9 +4,9 @@
 
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
-[![ellmos-stack tests](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml)
+[![ellmos-stack tests](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
 [![Tests passed](https://img.shields.io/badge/tests-72%20passed-brightgreen.svg)](tests)
-[![Latest release](https://img.shields.io/github/v/release/ellmos-ai/ellmos-stack?label=release)](https://github.com/ellmos-ai/ellmos-stack/releases)
+[![Latest release](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![ellmos ecosystem](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks umbrella](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
 [![Architecture: Docker Compose](https://img.shields.io/badge/architecture-Docker%20Compose-2496ED.svg?logo=docker&logoColor=white)](#architecture)
@@ -27,7 +27,7 @@
 
 **ডিফল্টভাবে হোস্টেড মডেলের ওপর নির্ভরতা নেই।** ইনফারেন্স, কর্মপ্রবাহের অবস্থা, স্মৃতি এবং নথি আপনার সার্ভারেই থাকে। গবেষণাপত্র অনুসন্ধান (PubMed/arXiv), Telegram, প্যাকেজ/ইমেজ ডাউনলোড এবং ঐচ্ছিক Anthropic সারাংশ ব্যাকএন্ডের জন্য বহির্গামী নেটওয়ার্ক সংযোগ প্রয়োজন।
 
-LLM এবং এজেন্টভিত্তিক কোডিং টুলের জন্য মেশিনে-পাঠযোগ্য প্রসঙ্গ: [`llms.txt`](llms.txt)।
+LLM এবং এজেন্টভিত্তিক কোডিং টুলের জন্য মেশিনে-পাঠযোগ্য প্রসঙ্গ: [`llms.txt`](llms.txt) · [`SKILL.md`](SKILL.md) · [`llm.txt`](llm.txt)।
 
 ## শুরু করুন
 
@@ -66,9 +66,9 @@ flowchart TD
 |-----------|------|--------|
 | **[Ollama](https://ollama.com)** | স্থানীয় LLM ইনফারেন্স (ডিফল্টে qwen3:4b) | Docker |
 | **[n8n](https://n8n.io)** | কর্মপ্রবাহ স্বয়ংক্রিয়করণ, webhook এবং সময়সূচি | Docker |
-| **[USMC](https://github.com/ellmos-ai/usmc)** | কিউরেটেড তথ্য, কার্যকরী স্মৃতি এবং শিক্ষা (`memory.curated`) | নির্দিষ্ট Git কমিটে পিন করা |
-| **[GARDENER](https://github.com/ellmos-ai/gardener)** | অর্গানিক স্থানীয় স্মৃতি ও জ্ঞানের ভিত্তি (`memory.organic`) | নির্দিষ্ট Git কমিটে পিন করা |
-| **[task-master](https://github.com/ellmos-ai/task-master)** | নিবেদিত কাজের অবস্থা (`tasks.default`) | নির্দিষ্ট Git কমিটে পিন করা |
+| **[USMC](https://github.com/open201miles/usmc)** | কিউরেটেড তথ্য, কার্যকরী স্মৃতি এবং শিক্ষা (`memory.curated`) | নির্দিষ্ট Git কমিটে পিন করা |
+| **[GARDENER](https://github.com/open201miles/gardener)** | অর্গানিক স্থানীয় স্মৃতি ও জ্ঞানের ভিত্তি (`memory.organic`) | নির্দিষ্ট Git কমিটে পিন করা |
+| **[task-master](https://github.com/open201miles/task-master)** | নিবেদিত কাজের অবস্থা (`tasks.default`) | নির্দিষ্ট Git কমিটে পিন করা |
 | **[KnowledgeDigest](https://github.com/file-bricks/knowledgedigest)** | নথি গ্রহণ, খণ্ডীকরণ, অনুসন্ধান ও web UI | নির্দিষ্ট Git কমিটে পিন করা |
 | গবেষণা পাইপলাইন | PubMed/arXiv API অনুসন্ধান → বিশ্লেষণ → সংরক্ষণ | অন্তর্ভুক্ত |
 | Telegram Gateway *(ঐচ্ছিক)* | স্থানীয় LLM-এর মাধ্যমে উত্তর দেওয়া, মালিক-নির্দিষ্ট Telegram বট | অন্তর্ভুক্ত |
@@ -116,7 +116,7 @@ PYTHONIOENCODING=utf-8 python tools/check_release_gate.py
 
 ```bash
 # Clone
-git clone https://github.com/ellmos-ai/ellmos-stack.git
+git clone https://github.com/open201miles/201miles-stack.git
 cd ellmos-stack
 
 # Install (as root)
@@ -141,6 +141,15 @@ sudo ./install.sh
 ```bash
 ssh -L 5678:127.0.0.1:5678 -L 8787:127.0.0.1:8787 root@your-server
 # then open http://localhost:5678 for n8n and http://localhost:8787 for KnowledgeDigest
+```
+
+### আপনার LLM দিয়ে ইনস্টল করুন
+
+```text
+Install and verify https://github.com/open201miles/201miles-stack (prefer a tagged release or pinned commit; never run unreviewed curl|sh pipes):
+1. Read llms.txt and SKILL.md in the repository root first.
+2. Create an isolated environment (.venv) and install dev/test tooling via `python -m pip install -e ".[dev]"`.
+3. Run the offline verification commands from llms.txt (`pytest`, `ruff check .`, `tools/check_release_gate.py`) and report the measured results before touching production Docker/Compose deployment.
 ```
 
 ## কনফিগারেশন
@@ -419,14 +428,14 @@ systemctl reload nginx
 - `Docker Compose AI knowledge base with document search`
 - `self-hosted AI starter stack for research workflows`
 
-এই প্রকল্পের সঙ্গে Eclipse LMOS, Llama Stack, LLemonStack, সাধারণ n8n AI starter kit, শুধু Open WebUI-ভিত্তিক deployment, সাধারণ LLMOps stack বা cloud-hosted AI agent platform-এর সম্পর্ক নেই। অনুসন্ধানের ফল আলাদা করতে canonical repo path `ellmos-ai/ellmos-stack` ব্যবহার করুন।
+এই প্রকল্পের সঙ্গে Eclipse LMOS, Llama Stack, LLemonStack, সাধারণ n8n AI starter kit, শুধু Open WebUI-ভিত্তিক deployment, সাধারণ LLMOps stack বা cloud-hosted AI agent platform-এর সম্পর্ক নেই। অনুসন্ধানের ফল আলাদা করতে canonical repo path `open201miles/201miles-stack` ব্যবহার করুন।
 
 <a id="stack-family"></a>
 
 ## স্ট্যাক পরিবার
 
 > **ক্যানোনিকাল তালিকা:** সব ellmos stack-এর সম্পূর্ণ ও হালনাগাদ তালিকা রয়েছে
-> **[ellmos-ai/stacks](https://github.com/ellmos-ai/stacks)**-এ—এটি stack-গুলোর overview repo
+> **[open201miles/stacks](https://github.com/open201miles/stacks)**-এ—এটি stack-গুলোর overview repo
 > (catalog, অভিন্ন manifest schema এবং «stack কী» নথিসহ)। নিচের tableটি
 > সুবিধার জন্য দেওয়া সংক্ষিপ্ত অংশ; সন্দেহ হলে catalog-ই চূড়ান্ত।
 
@@ -435,7 +444,7 @@ ellmos-stack হলো **সবকিছু-সহ starter stack**—প্র�
 | স্ট্যাক | লক্ষ্য | উপাদান |
 |-------|-------|------------|
 | **ellmos-stack** (এই repo) | জ্ঞান ও গবেষণার সর্বসমেত ব্যবস্থা | Ollama + n8n + USMC + GARDENER + task-master + KnowledgeDigest + Research Pipeline |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | বহু-এজেন্ট পরিচালনা (lock, ticket, decision avatar, memory) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | বহু-এজেন্ট পরিচালনা (lock, ticket, decision avatar, memory) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
 | ellmos-research-stack (পরিকল্পিত) | একাডেমিক গবেষণা ও সাহিত্য | + PubMed/arXiv pipeline, bibliography tool, citation network |
 | ellmos-dev-stack (পরিকল্পিত) | সফটওয়্যার উন্নয়ন ও DevOps | + code analysis, CI/CD integration, repo monitoring |
 | ellmos-media-stack (পরিকল্পিত) | বিষয়বস্তু তৈরি ও মিডিয়া | + transcription, summarization pipeline, media processing |
@@ -446,10 +455,10 @@ ellmos-stack হলো **সবকিছু-সহ starter stack**—প্র�
 
 | উপাদান | বিবরণ |
 |-----------|-------------|
-| [ellmos-ai/usmc](https://github.com/ellmos-ai/usmc) | এজেন্টের কিউরেটেড স্মৃতি |
-| [ellmos-ai/gardener](https://github.com/ellmos-ai/gardener) | অর্গানিক স্থানীয় স্মৃতি ও জ্ঞানের ভিত্তি |
-| [ellmos-ai/task-master](https://github.com/ellmos-ai/task-master) | নিবেদিত কাজের অবস্থা |
-| [ellmos-ai/n8n-workflow-manager](https://github.com/ellmos-ai/n8n-workflow-manager) | এই stack-এর n8n-এ চলা workflow পর্যালোচনা ও সংস্করণ-নিয়ন্ত্রণ করে: graph viewer, decision log, rollback |
+| [open201miles/usmc](https://github.com/open201miles/usmc) | এজেন্টের কিউরেটেড স্মৃতি |
+| [open201miles/gardener](https://github.com/open201miles/gardener) | অর্গানিক স্থানীয় স্মৃতি ও জ্ঞানের ভিত্তি |
+| [open201miles/task-master](https://github.com/open201miles/task-master) | নিবেদিত কাজের অবস্থা |
+| [open201miles/n8n-workflow-manager](https://github.com/open201miles/n8n-workflow-manager) | এই stack-এর n8n-এ চলা workflow পর্যালোচনা ও সংস্করণ-নিয়ন্ত্রণ করে: graph viewer, decision log, rollback |
 | [file-bricks/knowledgedigest](https://github.com/file-bricks/knowledgedigest) | web UI-সহ নথির জ্ঞানভান্ডার |
 | [file-bricks/NoteSpaceLLM](https://github.com/file-bricks/NoteSpaceLLM) | desktop-এ নথি বিশ্লেষণ ও RAG chat (stack-এর Ollama-র সঙ্গে সংযোগ করে) |
 | [PubMed E-utilities](https://www.ncbi.nlm.nih.gov/home/develop/api/) এবং [arXiv API](https://info.arxiv.org/help/api/index.html) | অন্তর্ভুক্ত research pipeline-এ ব্যবহৃত একাডেমিক গবেষণাপত্রের metadata-র live অনুসন্ধান |

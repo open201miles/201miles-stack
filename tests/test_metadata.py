@@ -111,9 +111,9 @@ class TestLlmsTxtAndMetadata(unittest.TestCase):
         content = LLMS_TXT.read_text(encoding="utf-8")
         self.assertTrue(content.startswith("# ellmos-stack"), "llms.txt must start with H1 title")
         self.assertIn("## Canonical Links", content)
-        self.assertIn("https://github.com/ellmos-ai/ellmos-stack", content)
-        self.assertIn("https://github.com/ellmos-ai/stacks", content)
-        self.assertIn("https://github.com/ellmos-ai/agent-ops-stack", content)
+        self.assertIn("https://github.com/open201miles/201miles-stack", content)
+        self.assertIn("https://github.com/open201miles/stacks", content)
+        self.assertIn("https://github.com/open201miles/agent-ops-stack", content)
         self.assertIn("SKILL.md", content)
         self.assertIn("Last checked:", content)
 
@@ -129,14 +129,13 @@ class TestLlmsTxtAndMetadata(unittest.TestCase):
         self.assertIn("llms.txt", llm_text)
         self.assertIn("SKILL.md", llm_text)
 
-        en_text = README_EN.read_text(encoding="utf-8")
-        de_text = README_DE.read_text(encoding="utf-8")
-        self.assertIn("Install with your LLM", en_text)
-        self.assertIn("Mit deinem LLM installieren", de_text)
-        self.assertIn("```text", en_text)
-        self.assertIn("```text", de_text)
-        self.assertIn("SKILL.md", en_text)
-        self.assertIn("SKILL.md", de_text)
+        for filename in ALL_READMES:
+            with self.subTest(readme=filename):
+                text = (REPO_ROOT / filename).read_text(encoding="utf-8")
+                self.assertIn("llms.txt", text)
+                self.assertIn("SKILL.md", text)
+                self.assertIn("llm.txt", text)
+                self.assertIn("```text", text)
 
     def test_pyproject_contains_required_keywords(self):
         self.assertTrue(PYPROJECT.exists(), "pyproject.toml missing")
@@ -163,7 +162,9 @@ class TestPEP621AndSBOM(unittest.TestCase):
             any(c.startswith("License :: OSI Approved ::") for c in project["classifiers"]),
             "PEP 639 string license must not be paired with an OSI License classifier",
         )
-        self.assertIn("services*", data["tool"]["setuptools"]["packages"]["find"]["include"])
+        self.assertIn("setuptools>=77.0.3", data["build-system"]["requires"])
+        self.assertEqual(data["tool"]["setuptools"]["packages"]["find"]["include"], ["services"])
+        self.assertTrue(data["tool"]["setuptools"]["packages"]["find"]["namespaces"])
 
         required_urls = [
             "Homepage",
@@ -189,8 +190,10 @@ class TestPEP621AndSBOM(unittest.TestCase):
         addopts = pytest_cfg.get("addopts", "")
         self.assertNotIn("--basetemp=.", addopts)
         self.assertNotIn("--basetemp .", addopts)
-        self.assertEqual(pytest_cfg.get("asyncio_default_fixture_loop_scope"), "function")
-        self.assertIn(".pytest_temp", pytest_cfg.get("norecursedirs", []))
+        self.assertNotIn("asyncio_default_fixture_loop_scope", pytest_cfg)
+        norecursedirs = pytest_cfg.get("norecursedirs", [])
+        for expected in ("*.egg", ".*", "_darcs", "build", "CVS", "dist", "node_modules", "venv", "{arch}", ".pytest_temp"):
+            self.assertIn(expected, norecursedirs)
 
     def test_third_party_licenses_sbom_exists(self):
         sbom_file = REPO_ROOT / "THIRD_PARTY_LICENSES.md"
@@ -224,6 +227,13 @@ class TestPEP621AndSBOM(unittest.TestCase):
                 self.assertTrue((REPO_ROOT / rel).is_file(), f"Missing {rel}")
         coc = (REPO_ROOT / "CODE_OF_CONDUCT.md").read_text(encoding="utf-8")
         self.assertNotIn("lukas@geiger.sh", coc)
+        self.assertIn("lukas@um-bruch.org", coc)
+        self.assertIn("reporting-abuse-or-spam", coc)
+        sec = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
+        self.assertIn("lukas@um-bruch.org", sec)
+        self.assertIn("Security%20contact%20request", sec)
+        cfg = (REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "config.yml").read_text(encoding="utf-8")
+        self.assertIn("Security%20contact%20request", cfg)
 
     def test_gitignore_patterns(self):
         gitignore_file = REPO_ROOT / ".gitignore"

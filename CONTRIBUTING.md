@@ -6,7 +6,7 @@ Vielen Dank für dein Interesse an Beiträgen zu **ellmos-stack**!
 ## Requirements / Voraussetzungen
 
 - Python **3.10+** (CI matrix tests Python 3.10, 3.11, 3.12, and 3.13 across Ubuntu, Windows, and macOS)
-- `PyYAML >= 6.0`, `pytest >= 7`, `ruff >= 0.4` (`pip install -e ".[dev]"`)
+- `PyYAML >= 6.0`, `pytest >= 7`, `ruff >= 0.4`, `setuptools >= 77.0.3`, `packaging >= 24.2` (`pip install -e ".[dev]"`)
 - Optional for Linux release gate verification: Docker, Docker Compose v2
 
 ## Development Workflow / Entwicklungsablauf
@@ -27,6 +27,7 @@ python -m compileall -q services tests tools
 python -m pytest -ra -v
 python -m unittest discover -s tests -v
 python tools/check_release_gate.py
+python -m pip install "setuptools>=77.0.3" "packaging>=24.2" wheel
 python -m pip install --no-build-isolation --no-deps --dry-run .
 ```
 

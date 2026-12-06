@@ -4,9 +4,9 @@
 
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
-[![Тесты ellmos-stack](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml)
+[![Тесты ellmos-stack](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
 [![Тесты пройдены](https://img.shields.io/badge/tests-72%20passed-brightgreen.svg)](tests)
-[![Последний выпуск](https://img.shields.io/github/v/release/ellmos-ai/ellmos-stack?label=release)](https://github.com/ellmos-ai/ellmos-stack/releases)
+[![Последний выпуск](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![Экосистема ellmos](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Объединение open-bricks](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
 [![Архитектура: Docker Compose](https://img.shields.io/badge/architecture-Docker%20Compose-2496ED.svg?logo=docker&logoColor=white)](#architecture)
@@ -27,7 +27,7 @@
 
 **По умолчанию облачная модель не требуется.** Инференс, состояние рабочих процессов, память и документы остаются на вашем сервере. Для поиска статей (PubMed/arXiv), Telegram, загрузки пакетов и образов, а также необязательного бэкенда сводок Anthropic нужен сетевой доступ.
 
-Машиночитаемый контекст для LLM и агентных инструментов разработки: [`llms.txt`](llms.txt).
+Машиночитаемый контекст для LLM и агентных инструментов разработки: [`llms.txt`](llms.txt) · [`SKILL.md`](SKILL.md) · [`llm.txt`](llm.txt).
 
 ## Начните здесь
 
@@ -66,9 +66,9 @@ flowchart TD
 |-----------|------------|----------|
 | **[Ollama](https://ollama.com)** | Локальный инференс LLM (по умолчанию qwen3:4b) | Docker |
 | **[n8n](https://n8n.io)** | Автоматизация рабочих процессов, вебхуки и расписания | Docker |
-| **[USMC](https://github.com/ellmos-ai/usmc)** | Курируемые факты, рабочая память и извлечённые уроки (`memory.curated`) | Закреплённый коммит Git |
-| **[GARDENER](https://github.com/ellmos-ai/gardener)** | Органическая локальная память и база знаний (`memory.organic`) | Закреплённый коммит Git |
-| **[task-master](https://github.com/ellmos-ai/task-master)** | Выделенное состояние задач (`tasks.default`) | Закреплённый коммит Git |
+| **[USMC](https://github.com/open201miles/usmc)** | Курируемые факты, рабочая память и извлечённые уроки (`memory.curated`) | Закреплённый коммит Git |
+| **[GARDENER](https://github.com/open201miles/gardener)** | Органическая локальная память и база знаний (`memory.organic`) | Закреплённый коммит Git |
+| **[task-master](https://github.com/open201miles/task-master)** | Выделенное состояние задач (`tasks.default`) | Закреплённый коммит Git |
 | **[KnowledgeDigest](https://github.com/file-bricks/knowledgedigest)** | Приём документов, разбиение на фрагменты, поиск и веб-интерфейс | Закреплённый коммит Git |
 | Research Pipeline | Поиск через API PubMed/arXiv → анализ → сохранение | Включено в состав |
 | Telegram Gateway *(необязательно)* | Telegram-бот с фильтром по владельцу, отвечающий через локальную LLM | Включено в состав |
@@ -115,7 +115,7 @@ PYTHONIOENCODING=utf-8 python tools/check_release_gate.py
 
 ```bash
 # Clone
-git clone https://github.com/ellmos-ai/ellmos-stack.git
+git clone https://github.com/open201miles/201miles-stack.git
 cd ellmos-stack
 
 # Install (as root)
@@ -140,6 +140,15 @@ sudo ./install.sh
 ```bash
 ssh -L 5678:127.0.0.1:5678 -L 8787:127.0.0.1:8787 root@your-server
 # then open http://localhost:5678 for n8n and http://localhost:8787 for KnowledgeDigest
+```
+
+### Установка с помощью LLM
+
+```text
+Install and verify https://github.com/open201miles/201miles-stack (prefer a tagged release or pinned commit; never run unreviewed curl|sh pipes):
+1. Read llms.txt and SKILL.md in the repository root first.
+2. Create an isolated environment (.venv) and install dev/test tooling via `python -m pip install -e ".[dev]"`.
+3. Run the offline verification commands from llms.txt (`pytest`, `ruff check .`, `tools/check_release_gate.py`) and report the measured results before touching production Docker/Compose deployment.
 ```
 
 ## Настройка
@@ -414,13 +423,13 @@ systemctl reload nginx
 - `Docker Compose AI knowledge base with document search`
 - `self-hosted AI starter stack for research workflows`
 
-Проект не связан с Eclipse LMOS, Llama Stack, LLemonStack, типовыми стартовыми наборами для ИИ в n8n, развёртываниями только с Open WebUI, общими стеками LLMOps или облачными платформами ИИ-агентов. Для однозначного определения используйте канонический путь репозитория `ellmos-ai/ellmos-stack`.
+Проект не связан с Eclipse LMOS, Llama Stack, LLemonStack, типовыми стартовыми наборами для ИИ в n8n, развёртываниями только с Open WebUI, общими стеками LLMOps или облачными платформами ИИ-агентов. Для однозначного определения используйте канонический путь репозитория `open201miles/201miles-stack`.
 
 <a id="stack-family"></a>
 ## Семейство стеков
 
 > **Канонический каталог:** полный и актуальный перечень всех стеков ellmos находится в
-> **[ellmos-ai/stacks](https://github.com/ellmos-ai/stacks)** — обзорном репозитории стеков
+> **[open201miles/stacks](https://github.com/open201miles/stacks)** — обзорном репозитории стеков
 > (каталог, общая схема манифеста и документация о том, что такое стек). Таблица ниже —
 > лишь краткая выборка; при сомнениях главным источником является каталог.
 
@@ -429,7 +438,7 @@ ellmos-stack — это **универсальный стартовый стек
 | Стек | Область применения | Компоненты |
 |------|-------------------|------------|
 | **ellmos-stack** (этот репозиторий) | Универсальные знания и исследования | Ollama + n8n + USMC + GARDENER + task-master + KnowledgeDigest + Research Pipeline |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | Операции с несколькими агентами (блокировки, заявки, аватар решений, память) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | Операции с несколькими агентами (блокировки, заявки, аватар решений, память) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
 | ellmos-research-stack (запланирован) | Академические исследования и литература | + конвейеры PubMed/arXiv, библиографические инструменты, сети цитирования |
 | ellmos-dev-stack (запланирован) | Разработка ПО и DevOps | + анализ кода, интеграция CI/CD, мониторинг репозитория |
 | ellmos-media-stack (запланирован) | Создание контента и работа с медиа | + транскрибация, конвейеры кратких сводок, обработка медиа |
@@ -440,10 +449,10 @@ ellmos-stack — это **универсальный стартовый стек
 
 | Компонент | Описание |
 |------------|----------|
-| [ellmos-ai/usmc](https://github.com/ellmos-ai/usmc) | Курируемая память агента |
-| [ellmos-ai/gardener](https://github.com/ellmos-ai/gardener) | Органическая локальная память и база знаний |
-| [ellmos-ai/task-master](https://github.com/ellmos-ai/task-master) | Отдельное хранилище состояния задач |
-| [ellmos-ai/n8n-workflow-manager](https://github.com/ellmos-ai/n8n-workflow-manager) | Проверяет рабочие процессы n8n в этом стеке и ведёт их версии: просмотр графа, журнал решений и откат |
+| [open201miles/usmc](https://github.com/open201miles/usmc) | Курируемая память агента |
+| [open201miles/gardener](https://github.com/open201miles/gardener) | Органическая локальная память и база знаний |
+| [open201miles/task-master](https://github.com/open201miles/task-master) | Отдельное хранилище состояния задач |
+| [open201miles/n8n-workflow-manager](https://github.com/open201miles/n8n-workflow-manager) | Проверяет рабочие процессы n8n в этом стеке и ведёт их версии: просмотр графа, журнал решений и откат |
 | [file-bricks/knowledgedigest](https://github.com/file-bricks/knowledgedigest) | База знаний документов с веб-интерфейсом |
 | [file-bricks/NoteSpaceLLM](https://github.com/file-bricks/NoteSpaceLLM) | Настольный анализ документов и чат с RAG (подключается к Ollama этого стека) |
 | [PubMed E-utilities](https://www.ncbi.nlm.nih.gov/home/develop/api/) и [API arXiv](https://info.arxiv.org/help/api/index.html) | Поиск актуальных метаданных научных статей для включённого конвейера исследований |
