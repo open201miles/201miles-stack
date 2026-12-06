@@ -5,7 +5,7 @@
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
 [![Testes da ellmos-stack](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
-[![Testes aprovados](https://img.shields.io/badge/tests-68%20passed-brightgreen.svg)](tests)
+[![Testes aprovados](https://img.shields.io/badge/tests-72%20passed-brightgreen.svg)](tests)
 [![Versão mais recente](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![Ecossistema ellmos](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks umbrella](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
@@ -27,7 +27,7 @@ Uma stack de pesquisa com IA e gestão do conhecimento auto-hospedada. Ela combi
 
 **Sem dependência de modelo hospedado por padrão.** A inferência, o estado dos fluxos de trabalho, a memória e os documentos permanecem no seu servidor. A pesquisa de artigos (PubMed/arXiv), o Telegram, os downloads de pacotes e imagens e o backend opcional de resumos da Anthropic exigem acesso à rede.
 
-Contexto legível por máquina para LLMs e ferramentas de programação agentiva: [`llms.txt`](llms.txt).
+Contexto legível por máquina para LLMs e ferramentas de programação agentiva: [`llms.txt`](llms.txt) · [`SKILL.md`](SKILL.md) · [`llm.txt`](llm.txt).
 
 ## Comece por aqui
 
@@ -106,7 +106,7 @@ PYTHONIOENCODING=utf-8 python -m compileall -q services tests tools
 PYTHONIOENCODING=utf-8 python tools/check_release_gate.py
 ```
 
-O fluxo padrão do GitHub Actions executa a compilação e toda a suíte de testes com Python 3.10, 3.11 e 3.12. O fluxo manual de release também executa o verificador estático de release e sondagens do Compose no Linux.
+O fluxo padrão do GitHub Actions executa a compilação e toda a suíte de testes com Python 3.10, 3.11, 3.12 e 3.13. O fluxo manual de release também executa o verificador estático de release e sondagens do Compose no Linux.
 
 Essas verificações são uma validação preliminar offline; elas não comprovam uma implantação no Linux. Releases públicos passam pelo [gate de release da stack](RELEASE_GATE.md), que exige tags exatas de contêiner, uma inicialização e sondagem reais do Docker Compose no Linux, verificações de vinculação ao localhost e uma revisão da conta do proprietário, do TLS e do firewall. Tags flutuantes `latest` não passam nesse gate de release.
 
@@ -140,6 +140,15 @@ O instalador:
 ```bash
 ssh -L 5678:127.0.0.1:5678 -L 8787:127.0.0.1:8787 root@your-server
 # then open http://localhost:5678 for n8n and http://localhost:8787 for KnowledgeDigest
+```
+
+### Instalar com seu LLM
+
+```text
+Install and verify https://github.com/open201miles/201miles-stack (prefer a tagged release or pinned commit; never run unreviewed curl|sh pipes):
+1. Read llms.txt and SKILL.md in the repository root first.
+2. Create an isolated environment (.venv) and install dev/test tooling via `python -m pip install -e ".[dev]"`.
+3. Run the offline verification commands from llms.txt (`pytest`, `ruff check .`, `tools/check_release_gate.py`) and report the measured results before touching production Docker/Compose deployment.
 ```
 
 ## Configuração

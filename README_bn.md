@@ -5,7 +5,7 @@
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
 [![ellmos-stack tests](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
-[![Tests passed](https://img.shields.io/badge/tests-68%20passed-brightgreen.svg)](tests)
+[![Tests passed](https://img.shields.io/badge/tests-72%20passed-brightgreen.svg)](tests)
 [![Latest release](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![ellmos ecosystem](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks umbrella](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
@@ -27,7 +27,7 @@
 
 **ডিফল্টভাবে হোস্টেড মডেলের ওপর নির্ভরতা নেই।** ইনফারেন্স, কর্মপ্রবাহের অবস্থা, স্মৃতি এবং নথি আপনার সার্ভারেই থাকে। গবেষণাপত্র অনুসন্ধান (PubMed/arXiv), Telegram, প্যাকেজ/ইমেজ ডাউনলোড এবং ঐচ্ছিক Anthropic সারাংশ ব্যাকএন্ডের জন্য বহির্গামী নেটওয়ার্ক সংযোগ প্রয়োজন।
 
-LLM এবং এজেন্টভিত্তিক কোডিং টুলের জন্য মেশিনে-পাঠযোগ্য প্রসঙ্গ: [`llms.txt`](llms.txt)।
+LLM এবং এজেন্টভিত্তিক কোডিং টুলের জন্য মেশিনে-পাঠযোগ্য প্রসঙ্গ: [`llms.txt`](llms.txt) · [`SKILL.md`](SKILL.md) · [`llm.txt`](llm.txt)।
 
 ## শুরু করুন
 
@@ -106,7 +106,7 @@ PYTHONIOENCODING=utf-8 python -m compileall -q services tests tools
 PYTHONIOENCODING=utf-8 python tools/check_release_gate.py
 ```
 
-মানক GitHub Actions কর্মপ্রবাহ Python 3.10, 3.11 এবং 3.12-এ compilation ও সম্পূর্ণ unit test suite চালায়। ম্যানুয়াল release কর্মপ্রবাহ অতিরিক্তভাবে static release checker এবং Linux Compose probe চালায়।
+মানক GitHub Actions কর্মপ্রবাহ Python 3.10, 3.11, 3.12 এবং 3.13-এ compilation ও সম্পূর্ণ unit test suite চালায়। ম্যানুয়াল release কর্মপ্রবাহ অতিরিক্তভাবে static release checker এবং Linux Compose probe চালায়।
 
 এই যাচাইগুলো অফলাইন প্রাথমিক যাচাই; এগুলো Linux-এ স্থাপনের দাবি নয়। প্রকাশ্য release-এ পৃথক [stack release gate](RELEASE_GATE.md) প্রযোজ্য: কনটেইনারের সুনির্দিষ্ট tag, বাস্তব Linux Docker Compose startup/probe, localhost binding পরীক্ষা এবং owner account/TLS/firewall পর্যালোচনা। পরিবর্তনশীল `latest` tag এই release gate-এ ব্যর্থ হয়।
 
@@ -141,6 +141,15 @@ sudo ./install.sh
 ```bash
 ssh -L 5678:127.0.0.1:5678 -L 8787:127.0.0.1:8787 root@your-server
 # then open http://localhost:5678 for n8n and http://localhost:8787 for KnowledgeDigest
+```
+
+### আপনার LLM দিয়ে ইনস্টল করুন
+
+```text
+Install and verify https://github.com/open201miles/201miles-stack (prefer a tagged release or pinned commit; never run unreviewed curl|sh pipes):
+1. Read llms.txt and SKILL.md in the repository root first.
+2. Create an isolated environment (.venv) and install dev/test tooling via `python -m pip install -e ".[dev]"`.
+3. Run the offline verification commands from llms.txt (`pytest`, `ruff check .`, `tools/check_release_gate.py`) and report the measured results before touching production Docker/Compose deployment.
 ```
 
 ## কনফিগারেশন

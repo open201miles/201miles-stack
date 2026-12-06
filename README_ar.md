@@ -5,7 +5,7 @@
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
 [![ellmos-stack tests](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
-[![Tests passed](https://img.shields.io/badge/tests-68%20passed-brightgreen.svg)](tests)
+[![Tests passed](https://img.shields.io/badge/tests-72%20passed-brightgreen.svg)](tests)
 [![Latest release](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![ellmos ecosystem](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks umbrella](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
@@ -27,7 +27,7 @@
 
 **لا يعتمد افتراضيًا على نموذج مستضاف.** يبقى الاستدلال وحالة سير العمل والذاكرة والمستندات على خادمك. ويتطلب البحث عن الأوراق العلمية (PubMed/arXiv) وTelegram وتنزيل الحزم والصور، وكذلك خدمة التلخيص الاختيارية من Anthropic، اتصالًا بالشبكة.
 
-السياق القابل للقراءة آليًا لنماذج LLM وأدوات البرمجة الوكيلة: [`llms.txt`](llms.txt).
+السياق القابل للقراءة آليًا لنماذج LLM وأدوات البرمجة الوكيلة: [`llms.txt`](llms.txt) · [`SKILL.md`](SKILL.md) · [`llm.txt`](llm.txt).
 
 ## ابدأ من هنا
 
@@ -109,7 +109,7 @@ PYTHONIOENCODING=utf-8 python tools/check_release_gate.py
 ```
 
 
-يشغّل سير عمل GitHub Actions القياسي التجميع ومجموعة اختبارات الوحدات كاملةً على Python 3.10 و3.11 و3.12. كما يشغّل سير عمل الإصدار اليدوي مدقق الإصدار الثابت واختبارات Compose على Linux.
+يشغّل سير عمل GitHub Actions القياسي التجميع ومجموعة اختبارات الوحدات كاملةً على Python 3.10 و3.11 و3.12 و3.13. كما يشغّل سير عمل الإصدار اليدوي مدقق الإصدار الثابت واختبارات Compose على Linux.
 
 هذه الفحوصات تمهيد أولي دون اتصال، وليست ادعاءً بنشر على Linux. تستخدم الإصدارات العامة بوابة الإصدار المنفصلة للمكدس [stack release gate](RELEASE_GATE.md): وسوم حاويات محددة بدقة، وتشغيلًا واختبارًا فعليين لـ Docker Compose على Linux، وفحوصات الارتباط بـ localhost، ومراجعة لحساب المالك وTLS وجدار الحماية. تفشل هذه البوابة عند استخدام وسوم `latest` المتحركة.
 
@@ -144,6 +144,15 @@ sudo ./install.sh
 ```bash
 ssh -L 5678:127.0.0.1:5678 -L 8787:127.0.0.1:8787 root@your-server
 # then open http://localhost:5678 for n8n and http://localhost:8787 for KnowledgeDigest
+```
+
+### التثبيت عبر نموذج اللغة الكبير (LLM)
+
+```text
+Install and verify https://github.com/open201miles/201miles-stack (prefer a tagged release or pinned commit; never run unreviewed curl|sh pipes):
+1. Read llms.txt and SKILL.md in the repository root first.
+2. Create an isolated environment (.venv) and install dev/test tooling via `python -m pip install -e ".[dev]"`.
+3. Run the offline verification commands from llms.txt (`pytest`, `ruff check .`, `tools/check_release_gate.py`) and report the measured results before touching production Docker/Compose deployment.
 ```
 
 
