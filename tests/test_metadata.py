@@ -78,9 +78,9 @@ class TestLlmsTxtAndMetadata(unittest.TestCase):
         content = LLMS_TXT.read_text(encoding="utf-8")
         self.assertTrue(content.startswith("# ellmos-stack"), "llms.txt must start with H1 title")
         self.assertIn("## Canonical Links", content)
-        self.assertIn("https://github.com/ellmos-ai/ellmos-stack", content)
-        self.assertIn("https://github.com/ellmos-ai/stacks", content)
-        self.assertIn("https://github.com/ellmos-ai/agent-ops-stack", content)
+        self.assertIn("https://github.com/open201miles/201miles-stack", content)
+        self.assertIn("https://github.com/open201miles/stacks", content)
+        self.assertIn("https://github.com/open201miles/agent-ops-stack", content)
         self.assertIn("Last checked:", content)
 
     def test_pyproject_contains_required_keywords(self):

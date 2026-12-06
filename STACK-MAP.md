@@ -12,7 +12,7 @@ ellmos-stack is the **public, self-hosted base layer** ("deployment chassis") of
 ellmos stack family: a local-first AI research kit. It is designed to be nested —
 a larger composition can declare this stack as a component instead of copying it.
 Every published stack in the family is listed in the catalog
-[`ellmos-ai/stacks`](https://github.com/ellmos-ai/stacks).
+[`open201miles/stacks`](https://github.com/open201miles/stacks).
 
 ## Map
 

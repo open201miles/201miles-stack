@@ -104,15 +104,15 @@ python3 -m venv "$VENV_DIR"
 # Install components
 echo "  Installing USMC..."
 "$VENV_DIR/bin/pip" install --quiet \
-    "git+https://github.com/ellmos-ai/usmc.git@$USMC_COMMIT"
+    "git+https://github.com/open201miles/usmc.git@$USMC_COMMIT"
 
 echo "  Installing GARDENER..."
 "$VENV_DIR/bin/pip" install --quiet \
-    "git+https://github.com/ellmos-ai/gardener.git@$GARDENER_COMMIT"
+    "git+https://github.com/open201miles/gardener.git@$GARDENER_COMMIT"
 
 echo "  Installing task-master..."
 "$VENV_DIR/bin/pip" install --quiet \
-    "git+https://github.com/ellmos-ai/task-master.git@$TASK_MASTER_COMMIT"
+    "git+https://github.com/open201miles/task-master.git@$TASK_MASTER_COMMIT"
 
 echo "  Installing KnowledgeDigest..."
 "$VENV_DIR/bin/pip" install --quiet \

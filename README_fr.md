@@ -4,9 +4,9 @@
 
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
-[![ellmos-stack tests](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml)
+[![ellmos-stack tests](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
 [![Tests passed](https://img.shields.io/badge/tests-68%20passed-brightgreen.svg)](tests)
-[![Latest release](https://img.shields.io/github/v/release/ellmos-ai/ellmos-stack?label=release)](https://github.com/ellmos-ai/ellmos-stack/releases)
+[![Latest release](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![ellmos ecosystem](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks umbrella](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
 [![Architecture: Docker Compose](https://img.shields.io/badge/architecture-Docker%20Compose-2496ED.svg?logo=docker&logoColor=white)](#architecture)
@@ -66,9 +66,9 @@ flowchart TD
 |-----------|------|--------|
 | **[Ollama](https://ollama.com)** | Inférence locale d’un LLM (qwen3:4b par défaut) | Docker |
 | **[n8n](https://n8n.io)** | Automatisation des workflows, webhooks et planification | Docker |
-| **[USMC](https://github.com/ellmos-ai/usmc)** | Faits organisés, mémoire de travail et enseignements (`memory.curated`) | commit Git épinglé |
-| **[GARDENER](https://github.com/ellmos-ai/gardener)** | Mémoire locale organique et substrat de connaissances (`memory.organic`) | commit Git épinglé |
-| **[task-master](https://github.com/ellmos-ai/task-master)** | État dédié des tâches (`tasks.default`) | commit Git épinglé |
+| **[USMC](https://github.com/open201miles/usmc)** | Faits organisés, mémoire de travail et enseignements (`memory.curated`) | commit Git épinglé |
+| **[GARDENER](https://github.com/open201miles/gardener)** | Mémoire locale organique et substrat de connaissances (`memory.organic`) | commit Git épinglé |
+| **[task-master](https://github.com/open201miles/task-master)** | État dédié des tâches (`tasks.default`) | commit Git épinglé |
 | **[KnowledgeDigest](https://github.com/file-bricks/knowledgedigest)** | Ingestion, découpage et recherche de documents, interface web | commit Git épinglé |
 | **Research Pipeline** | Recherche via les API PubMed/arXiv → analyse → stockage | inclus |
 | **Telegram Gateway** *(facultatif)* | Bot Telegram filtré selon le propriétaire qui répond avec le LLM local | inclus |
@@ -114,7 +114,7 @@ Ces vérifications constituent un contrôle préalable hors ligne ; elles ne dé
 
 ```bash
 # Clone
-git clone https://github.com/ellmos-ai/ellmos-stack.git
+git clone https://github.com/open201miles/201miles-stack.git
 cd ellmos-stack
 
 # Install (as root)
@@ -408,12 +408,12 @@ Utilisez **ellmos-stack** pour désigner la pile locale autohébergée de recher
 - `Docker Compose AI knowledge base with document search`
 - `self-hosted AI starter stack for research workflows`
 
-Ce projet n’a aucun lien avec Eclipse LMOS, Llama Stack, LLemonStack, les kits de démarrage génériques d’IA avec n8n, les déploiements Open WebUI seuls, les piles LLMOps généralistes ou les plateformes d’agents IA hébergées dans le cloud. Pour lever toute ambiguïté dans les résultats de recherche, utilisez le chemin canonique du dépôt `ellmos-ai/ellmos-stack`.
+Ce projet n’a aucun lien avec Eclipse LMOS, Llama Stack, LLemonStack, les kits de démarrage génériques d’IA avec n8n, les déploiements Open WebUI seuls, les piles LLMOps généralistes ou les plateformes d’agents IA hébergées dans le cloud. Pour lever toute ambiguïté dans les résultats de recherche, utilisez le chemin canonique du dépôt `open201miles/201miles-stack`.
 
 ## Famille de stacks
 
 > **Catalogue canonique :** la liste complète et à jour de tous les stacks ellmos figure dans
-> **[ellmos-ai/stacks](https://github.com/ellmos-ai/stacks)** — le dépôt de référence des stacks
+> **[open201miles/stacks](https://github.com/open201miles/stacks)** — le dépôt de référence des stacks
 > (catalogue, schéma de manifeste partagé et documentation sur la définition d’un stack). Le tableau
 > ci-dessous est un extrait pratique ; en cas de doute, le catalogue fait foi.
 
@@ -422,7 +422,7 @@ ellmos-stack est le **stack de démarrage tout-en-un** — l’implémentation d
 | Stack | Domaine | Composants |
 |-------|---------|------------|
 | **ellmos-stack** (ce dépôt) | Connaissances et recherche tout-en-un | Ollama + n8n + USMC + GARDENER + task-master + KnowledgeDigest + Research Pipeline |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | Opérations multi-agents (verrous, tickets, avatar de décision, mémoire) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | Opérations multi-agents (verrous, tickets, avatar de décision, mémoire) | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
 | ellmos-research-stack (prévu) | Recherche universitaire et littérature | + pipelines PubMed/arXiv, outils bibliographiques, réseaux de citations |
 | ellmos-dev-stack (prévu) | Développement logiciel et DevOps | + analyse de code, intégration CI/CD, suivi des dépôts |
 | ellmos-media-stack (prévu) | Création de contenu et médias | + transcription, pipelines de résumé, traitement des médias |
@@ -433,10 +433,10 @@ Chaque stack est un dépôt autonome avec son propre manifeste et son fichier `i
 
 | Composant | Description |
 |------------|-------------|
-| [ellmos-ai/usmc](https://github.com/ellmos-ai/usmc) | Mémoire organisée des agents |
-| [ellmos-ai/gardener](https://github.com/ellmos-ai/gardener) | Mémoire locale organique et substrat de connaissances |
-| [ellmos-ai/task-master](https://github.com/ellmos-ai/task-master) | État dédié des tâches |
-| [ellmos-ai/n8n-workflow-manager](https://github.com/ellmos-ai/n8n-workflow-manager) | Vérifie et versionne les workflows n8n de cette pile : visualiseur de graphes, journal de décisions et retour arrière |
+| [open201miles/usmc](https://github.com/open201miles/usmc) | Mémoire organisée des agents |
+| [open201miles/gardener](https://github.com/open201miles/gardener) | Mémoire locale organique et substrat de connaissances |
+| [open201miles/task-master](https://github.com/open201miles/task-master) | État dédié des tâches |
+| [open201miles/n8n-workflow-manager](https://github.com/open201miles/n8n-workflow-manager) | Vérifie et versionne les workflows n8n de cette pile : visualiseur de graphes, journal de décisions et retour arrière |
 | [file-bricks/knowledgedigest](https://github.com/file-bricks/knowledgedigest) | Base documentaire de connaissances avec interface web |
 | [file-bricks/NoteSpaceLLM](https://github.com/file-bricks/NoteSpaceLLM) | Analyse de documents sur ordinateur et chat RAG (se connecte à Ollama dans la pile) |
 | [NCBI E-utilities](https://www.ncbi.nlm.nih.gov/home/develop/api/) et [API arXiv](https://info.arxiv.org/help/api/index.html) | Recherche en direct de métadonnées d’articles universitaires utilisée par Research Pipeline |

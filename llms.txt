@@ -7,14 +7,14 @@ Latest release: v0.1.1 (2026-09-19) -- hardened CI matrix, PEP 621 metadata, Lev
 
 ## Canonical Links
 
-- Repository: https://github.com/ellmos-ai/ellmos-stack
-- Releases: https://github.com/ellmos-ai/ellmos-stack/releases
+- Repository: https://github.com/open201miles/201miles-stack
+- Releases: https://github.com/open201miles/201miles-stack/releases
 - Ecosystem: https://github.com/ellmos-ai
-- Stack catalog (every stack in the family): https://github.com/ellmos-ai/stacks
-- Sibling stack, agent operations: https://github.com/ellmos-ai/agent-ops-stack
-- USMC curated memory: https://github.com/ellmos-ai/usmc
-- GARDENER organic memory: https://github.com/ellmos-ai/gardener
-- task-master task state: https://github.com/ellmos-ai/task-master
+- Stack catalog (every stack in the family): https://github.com/open201miles/stacks
+- Sibling stack, agent operations: https://github.com/open201miles/agent-ops-stack
+- USMC curated memory: https://github.com/open201miles/usmc
+- GARDENER organic memory: https://github.com/open201miles/gardener
+- task-master task state: https://github.com/open201miles/task-master
 - KnowledgeDigest document base: https://github.com/file-bricks/knowledgedigest
 - NoteSpaceLLM desktop client: https://github.com/file-bricks/NoteSpaceLLM
 
@@ -43,7 +43,7 @@ Do not describe it as hosted SaaS, a managed LLMOps platform, a Kubernetes stack
 
 ## Disambiguation
 
-ellmos-stack is unrelated to Eclipse LMOS, Llama Stack, LLemonStack, generic n8n AI starter kits, Open WebUI-only deployments, general LLMOps stacks, or cloud-hosted agent platforms. The project identity is `ellmos-ai/ellmos-stack`.
+ellmos-stack is unrelated to Eclipse LMOS, Llama Stack, LLemonStack, generic n8n AI starter kits, Open WebUI-only deployments, general LLMOps stacks, or cloud-hosted agent platforms. The project identity is `open201miles/201miles-stack`.
 
 ## Primary Interfaces
 

@@ -4,9 +4,9 @@
 
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
-[![ellmos-stack のテスト](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-stack/actions/workflows/tests.yml)
+[![ellmos-stack のテスト](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
 [![テスト合格](https://img.shields.io/badge/tests-68%20passed-brightgreen.svg)](tests)
-[![最新リリース](https://img.shields.io/github/v/release/ellmos-ai/ellmos-stack?label=release)](https://github.com/ellmos-ai/ellmos-stack/releases)
+[![最新リリース](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![ellmos エコシステム](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks アンブレラ](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
 [![アーキテクチャ: Docker Compose](https://img.shields.io/badge/architecture-Docker%20Compose-2496ED.svg?logo=docker&logoColor=white)](#architecture)
@@ -66,9 +66,9 @@ flowchart TD
 |-----------|------|--------|
 | **[Ollama](https://ollama.com)** | ローカル LLM 推論（既定は qwen3:4b） | Docker |
 | **[n8n](https://n8n.io)** | ワークフロー自動化、webhook、スケジュール実行 | Docker |
-| **[USMC](https://github.com/ellmos-ai/usmc)** | 厳選された事実、作業メモリ、教訓（`memory.curated`） | 固定 Git コミット |
-| **[GARDENER](https://github.com/ellmos-ai/gardener)** | 有機的なローカルメモリと知識基盤（`memory.organic`） | 固定 Git コミット |
-| **[task-master](https://github.com/ellmos-ai/task-master)** | 専用タスク状態（`tasks.default`） | 固定 Git コミット |
+| **[USMC](https://github.com/open201miles/usmc)** | 厳選された事実、作業メモリ、教訓（`memory.curated`） | 固定 Git コミット |
+| **[GARDENER](https://github.com/open201miles/gardener)** | 有機的なローカルメモリと知識基盤（`memory.organic`） | 固定 Git コミット |
+| **[task-master](https://github.com/open201miles/task-master)** | 専用タスク状態（`tasks.default`） | 固定 Git コミット |
 | **[KnowledgeDigest](https://github.com/file-bricks/knowledgedigest)** | ドキュメント取り込み、チャンク分割、検索、Web UI | 固定 Git コミット |
 | **Research Pipeline** | PubMed/arXiv API 検索 → 分析 → 保存 | 同梱 |
 | **Telegram Gateway** *(任意)* | ローカル LLM を使って回答する、所有者限定の Telegram ボット | 同梱 |
@@ -115,7 +115,7 @@ PYTHONIOENCODING=utf-8 python tools/check_release_gate.py
 
 ```bash
 # Clone
-git clone https://github.com/ellmos-ai/ellmos-stack.git
+git clone https://github.com/open201miles/201miles-stack.git
 cd ellmos-stack
 
 # Install (as root)
@@ -414,19 +414,19 @@ systemctl reload nginx
 - `Docker Compose AI knowledge base with document search`
 - `self-hosted AI starter stack for research workflows`
 
-このプロジェクトは Eclipse LMOS、Llama Stack、LLemonStack、一般的な n8n AI スターターキット、Open WebUI のみのデプロイ、汎用 LLMOps スタック、クラウドホスト型 AI エージェントプラットフォームとは無関係です。検索結果を見分けるときは、正規リポジトリ `ellmos-ai/ellmos-stack` を使ってください。
+このプロジェクトは Eclipse LMOS、Llama Stack、LLemonStack、一般的な n8n AI スターターキット、Open WebUI のみのデプロイ、汎用 LLMOps スタック、クラウドホスト型 AI エージェントプラットフォームとは無関係です。検索結果を見分けるときは、正規リポジトリ `open201miles/201miles-stack` を使ってください。
 
 <a id="stack-family"></a>
 ## スタックファミリー
 
-> **正規カタログ:** ellmos の全スタックの完全かつ最新の一覧は、スタック概要リポジトリである **[ellmos-ai/stacks](https://github.com/ellmos-ai/stacks)** にあります（カタログ、共通マニフェストスキーマ、「スタックとは何か」の説明）。下の表は抜粋です。判断に迷った場合はカタログを優先してください。
+> **正規カタログ:** ellmos の全スタックの完全かつ最新の一覧は、スタック概要リポジトリである **[open201miles/stacks](https://github.com/open201miles/stacks)** にあります（カタログ、共通マニフェストスキーマ、「スタックとは何か」の説明）。下の表は抜粋です。判断に迷った場合はカタログを優先してください。
 
 ellmos-stack は**全部入りのスタータースタック**であり、すべての要素を含むリファレンス実装です。兄弟スタックは共通原則を土台にし、それぞれの領域に特化しています。
 
 | スタック | 主な用途 | コンポーネント |
 |-------|-------|------------|
 | **ellmos-stack**（このリポジトリ） | 知識管理と研究のためのオールインワン構成 | Ollama + n8n + USMC + GARDENER + task-master + KnowledgeDigest + Research Pipeline |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | マルチエージェント運用（ロック、チケット、意思決定アバター、メモリ） | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | マルチエージェント運用（ロック、チケット、意思決定アバター、メモリ） | ticket-master + lock-master + build-your-users-mind + skills + controlcenter-mcp + homebase-mcp |
 | ellmos-research-stack（計画中） | 学術研究と文献 | + PubMed/arXiv パイプライン、参考文献ツール、引用ネットワーク |
 | ellmos-dev-stack（計画中） | ソフトウェア開発と DevOps | + コード解析、CI/CD 統合、リポジトリ監視 |
 | ellmos-media-stack（計画中） | コンテンツ制作とメディア | + 文字起こし、要約パイプライン、メディア処理 |
@@ -437,10 +437,10 @@ ellmos-stack は**全部入りのスタータースタック**であり、すべ
 
 | コンポーネント | 説明 |
 |-----------|-------------|
-| [ellmos-ai/usmc](https://github.com/ellmos-ai/usmc) | 厳選エージェントメモリ |
-| [ellmos-ai/gardener](https://github.com/ellmos-ai/gardener) | 有機的なローカルメモリと知識基盤 |
-| [ellmos-ai/task-master](https://github.com/ellmos-ai/task-master) | 専用タスク状態 |
-| [ellmos-ai/n8n-workflow-manager](https://github.com/ellmos-ai/n8n-workflow-manager) | このスタックの n8n で実行されるワークフローのレビューとバージョン管理: グラフビューアー、判断ログ、ロールバック |
+| [open201miles/usmc](https://github.com/open201miles/usmc) | 厳選エージェントメモリ |
+| [open201miles/gardener](https://github.com/open201miles/gardener) | 有機的なローカルメモリと知識基盤 |
+| [open201miles/task-master](https://github.com/open201miles/task-master) | 専用タスク状態 |
+| [open201miles/n8n-workflow-manager](https://github.com/open201miles/n8n-workflow-manager) | このスタックの n8n で実行されるワークフローのレビューとバージョン管理: グラフビューアー、判断ログ、ロールバック |
 | [file-bricks/knowledgedigest](https://github.com/file-bricks/knowledgedigest) | Web UI 付きドキュメントナレッジベース |
 | [file-bricks/NoteSpaceLLM](https://github.com/file-bricks/NoteSpaceLLM) | デスクトップでのドキュメント分析と RAG チャット（スタックの Ollama に接続） |
 | [PubMed E-utilities](https://www.ncbi.nlm.nih.gov/home/develop/api/) と [arXiv API](https://info.arxiv.org/help/api/index.html) | 同梱の研究パイプラインが使う、学術論文メタデータのライブ検索 |
