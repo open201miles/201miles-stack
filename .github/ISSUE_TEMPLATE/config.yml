@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability / Sicherheitsmeldung
+    url: https://github.com/open201miles/201miles-stack/blob/master/SECURITY.md
+    about: Please report security vulnerabilities privately as described in SECURITY.md. / Sicherheitslücken bitte vertraulich gemäß SECURITY.md melden.
+  - name: Security Contact Request (Private Channel Fallback)
+    url: https://github.com/open201miles/201miles-stack/issues/new?title=Security%20contact%20request
+    about: Request a confidential channel if private vulnerability reporting is unavailable (do not include vulnerability details).

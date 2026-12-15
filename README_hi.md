@@ -5,7 +5,7 @@
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
 [![ellmos-stack tests](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
-[![Tests passed](https://img.shields.io/badge/tests-68%20passed-brightgreen.svg)](tests)
+[![Tests passed](https://img.shields.io/badge/tests-72%20passed-brightgreen.svg)](tests)
 [![Latest release](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![ellmos ecosystem](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks umbrella](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
@@ -27,7 +27,7 @@
 
 **डिफ़ॉल्ट रूप से किसी hosted model पर निर्भरता नहीं।** Inference, workflow state, memory और दस्तावेज़ आपके सर्वर पर ही रहते हैं। शोध-पत्र खोज (PubMed/arXiv), Telegram, package/image downloads और वैकल्पिक Anthropic summary backend के लिए नेटवर्क एक्सेस आवश्यक है।
 
-LLM और agentic coding tools के लिए मशीन-पठनीय संदर्भ: [`llms.txt`](llms.txt)।
+LLM और agentic coding tools के लिए मशीन-पठनीय संदर्भ: [`llms.txt`](llms.txt) · [`SKILL.md`](SKILL.md) · [`llm.txt`](llm.txt)।
 
 ## यहाँ से शुरू करें
 
@@ -106,7 +106,7 @@ PYTHONIOENCODING=utf-8 python -m compileall -q services tests tools
 PYTHONIOENCODING=utf-8 python tools/check_release_gate.py
 ```
 
-मानक GitHub Actions workflow Python 3.10, 3.11 और 3.12 पर compilation और पूरी unit suite चलाता है। Manual release workflow इसके अतिरिक्त static release checker और Linux Compose probes चलाता है।
+मानक GitHub Actions workflow Python 3.10, 3.11, 3.12 और 3.13 पर compilation और पूरी unit suite चलाता है। Manual release workflow इसके अतिरिक्त static release checker और Linux Compose probes चलाता है।
 
 ये जाँचें offline preflight हैं, Linux deployment का दावा नहीं। सार्वजनिक releases के लिए अलग [stack release gate](RELEASE_GATE.md) लागू है: container tags का सटीक निर्धारण, वास्तविक Linux Docker Compose startup/probe, localhost binding की जाँच और owner account/TLS/firewall की समीक्षा। Floating `latest` tags इस release gate में असफल होते हैं।
 
@@ -140,6 +140,15 @@ sudo ./install.sh
 ```bash
 ssh -L 5678:127.0.0.1:5678 -L 8787:127.0.0.1:8787 root@your-server
 # then open http://localhost:5678 for n8n and http://localhost:8787 for KnowledgeDigest
+```
+
+### अपने LLM के साथ इंस्टॉल करें
+
+```text
+Install and verify https://github.com/open201miles/201miles-stack (prefer a tagged release or pinned commit; never run unreviewed curl|sh pipes):
+1. Read llms.txt and SKILL.md in the repository root first.
+2. Create an isolated environment (.venv) and install dev/test tooling via `python -m pip install -e ".[dev]"`.
+3. Run the offline verification commands from llms.txt (`pytest`, `ruff check .`, `tools/check_release_gate.py`) and report the measured results before touching production Docker/Compose deployment.
 ```
 
 ## कॉन्फ़िगरेशन
