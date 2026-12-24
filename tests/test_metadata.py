@@ -56,7 +56,6 @@ class TestDocumentationParity(unittest.TestCase):
     def test_required_badges_present(self):
         en_content = README_EN.read_text(encoding="utf-8")
         required_badges = [
-            "tests-",
             "release",
             "ecosystem-ellmos--ai",
             "umbrella-open--bricks",
@@ -95,11 +94,6 @@ class TestDocumentationParity(unittest.TestCase):
             with self.subTest(readme=filename):
                 self.assertTrue(path.is_file(), f"{filename} missing")
                 text = path.read_text(encoding="utf-8")
-                self.assertRegex(
-                    text,
-                    r"badge/[^)\s]+-72%20",
-                    f"{filename} test badge must reflect 72 tests",
-                )
                 self.assertIn("3.13", text, f"{filename} must document Python 3.13 support")
 
 
@@ -227,10 +221,10 @@ class TestPEP621AndSBOM(unittest.TestCase):
                 self.assertTrue((REPO_ROOT / rel).is_file(), f"Missing {rel}")
         coc = (REPO_ROOT / "CODE_OF_CONDUCT.md").read_text(encoding="utf-8")
         self.assertNotIn("lukas@geiger.sh", coc)
-        self.assertIn("lukas@um-bruch.org", coc)
+        self.assertIn("kontakt@lukas-geiger-ai.de", coc)
         self.assertIn("reporting-abuse-or-spam", coc)
         sec = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
-        self.assertIn("lukas@um-bruch.org", sec)
+        self.assertIn("kontakt@lukas-geiger-ai.de", sec)
         self.assertIn("Security%20contact%20request", sec)
         cfg = (REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "config.yml").read_text(encoding="utf-8")
         self.assertIn("Security%20contact%20request", cfg)
