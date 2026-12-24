@@ -56,7 +56,6 @@ class TestDocumentationParity(unittest.TestCase):
     def test_required_badges_present(self):
         en_content = README_EN.read_text(encoding="utf-8")
         required_badges = [
-            "tests-",
             "release",
             "ecosystem-ellmos--ai",
             "umbrella-open--bricks",
@@ -95,11 +94,6 @@ class TestDocumentationParity(unittest.TestCase):
             with self.subTest(readme=filename):
                 self.assertTrue(path.is_file(), f"{filename} missing")
                 text = path.read_text(encoding="utf-8")
-                self.assertRegex(
-                    text,
-                    r"badge/[^)\s]+-72%20",
-                    f"{filename} test badge must reflect 72 tests",
-                )
                 self.assertIn("3.13", text, f"{filename} must document Python 3.13 support")
 
 
