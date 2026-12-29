@@ -5,7 +5,6 @@
 **[English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [日本語](README_ja.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [हिन्दी](README_hi.md) · [العربية](README_ar.md) · [বাংলা](README_bn.md) · [Português](README_pt.md)**
 
 [![ellmos-stack 测试](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/201miles-stack/actions/workflows/tests.yml)
-[![测试通过](https://img.shields.io/badge/tests-72%20passed-brightgreen.svg)](tests)
 [![最新发布](https://img.shields.io/github/v/release/open201miles/201miles-stack?label=release)](https://github.com/open201miles/201miles-stack/releases)
 [![ellmos 生态](https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![open-bricks 总项目](https://img.shields.io/badge/umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
